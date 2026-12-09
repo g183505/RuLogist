@@ -1,4 +1,4 @@
-/* RuLogist — каркас: монограмма в шапке + фавикон, переключатель названия и логотипа, диагностика */
+/* RuLogist — каркас: монограмма + фавикон, переключатель названия и логотипа, MAX, диагностика */
 (function () {
   let ROOT;
   const cs = document.currentScript;
@@ -25,6 +25,7 @@
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     box: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/>',
     doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',
+    cert: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><circle cx="12" cy="13" r="3"/><path d="M10.5 15.5 9 20l3-1.5L15 20l-1.5-4.5"/>',
     shield: '<path d="M12 22s8-3.6 8-10V5.5L12 2 4 5.5V12c0 6.4 8 10 8 10Z"/><path d="M9 11.5l2 2 4-4"/>',
     truck: '<rect x="1" y="6" width="14" height="10" rx="1"/><path d="M15 9h4l3 3v4h-7"/><circle cx="6" cy="18.5" r="2"/><circle cx="18" cy="18.5" r="2"/>',
     train: '<rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 13h.01M15 13h.01M7 22l2-3M17 22l-2-3"/>',
@@ -37,19 +38,18 @@
     star: '<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5Z"/>',
     play: '<path d="M8 5v14l11-7Z"/>',
     tg: '<path d="M22 3 2 11l6 2.5L10 20l3-4 5 3.5L22 3Z"/>',
-    wa: '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+    max: '<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 15V9l4 4 4-4v6"/>',
     calc: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 6h6M9 11h.01M12 11h.01M15 11h.01M9 15h.01M12 15h.01M15 15h.01M9 19h.01M12 19h.01M15 19h.01"/>',
     lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
     globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 4 9 15 15 0 0 1-4 9 15 15 0 0 1-4-9 15 15 0 0 1 4-9Z"/>'
   };
   const icon = (n, c = '') => `<svg class="ic ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n] || I.box}</svg>`;
 
-  /* ---------- ПЕРЕКЛЮЧАТЕЛЬ НАЗВАНИЯ + ЛОГОТИПА ---------- */
   const BRAND_TEST = /RuLogist|РуЛогист/;
   const BRAND_RE = /(RuLogist|РуЛогист)/g;
   const BRAND_LOGO = { ru: 'assets/img/logo.png', en: 'assets/img/logo-en.png' };
-  let brandLang = 'en';
-  try { brandLang = localStorage.getItem('rl-brand') || 'en'; } catch (x) {}
+  let brandLang = 'ru';
+  try { brandLang = localStorage.getItem('rl-brand-lang') || 'ru'; } catch (x) {}
   const brandText = () => brandLang === 'ru' ? 'РуЛогист' : 'RuLogist';
   const brandLogoSrc = () => ROOT + (brandLang === 'ru' ? BRAND_LOGO.ru : BRAND_LOGO.en);
   function syncBrandImages() {
@@ -89,9 +89,7 @@
       n.parentNode.replaceChild(frag, n);
     });
   }
-  /* Логотип справа от заголовка на всех страницах с hero/hero-lite */
   function injectHeroLogos() {
-    /* Страницы услуг (uslugi/*.html) — без картинки; «Все услуги» и остальные — с картинкой фиксированного размера */
     if (document.body.dataset.root === '..') return;
     const LOGO_BOX = 'flex:0 0 auto;width:230px;height:130px;margin-left:auto;display:block';
     const LOGO_IMG = 'display:block;width:100%;height:100%;object-fit:contain;border-radius:14px;background:#fff;box-shadow:0 14px 40px rgba(0,0,0,.3)';
@@ -121,7 +119,6 @@
   }
   document.addEventListener('DOMContentLoaded', injectHeroLogos);
 
-  /* ---------- ШАПКА ---------- */
   const subLinks = SERVICES.map(s => `<a href="${b}uslugi/${s.id}.html">${icon(s.icon)}${s.menu}</a>`).join('') + `<a class="all" href="${b}uslugi.html">${icon('arrow')}Все услуги</a>`;
   const nav = MENU.map(m => {
     const act = m.k === page ? ' class="act"' : '';
@@ -132,7 +129,7 @@
   <div class="topbar"><div class="container tb-in">
     <span>${icon('pin')}${SITE.addr}</span>
     <span class="tb-hours">${icon('clock')}${SITE.hours}</span>
-    <span class="tb-soc"><a href="${SITE.tg}" target="_blank" rel="noopener">${icon('tg','fill')}Telegram</a><a href="${SITE.wa}" target="_blank" rel="noopener">${icon('wa')}WhatsApp</a><a href="mailto:${SITE.email}">${icon('mail')}${SITE.email}</a></span>
+    <span class="tb-soc"><a href="${SITE.tg}" target="_blank" rel="noopener">${icon('tg','fill')}Telegram</a><a href="${SITE.max}" target="_blank" rel="noopener">${icon('max')}MAX</a><a href="mailto:${SITE.email}">${icon('mail')}${SITE.email}</a></span>
   </div></div>
   <header id="hdr"><div class="container hdr-in">
     <div class="logo-wrap">
@@ -149,19 +146,18 @@
     </div>
   </div></header>`);
 
-  /* ---------- ФУТЕР ---------- */
   const year = new Date().getFullYear();
   document.body.insertAdjacentHTML('beforeend', `
   <footer><div class="container">
     <div class="f-grid">
       <div class="f-col">
         <a class="f-logo" href="${b}index.html"><img src="${b}assets/img/logo.png" alt="RuLogist"></a>
-        <p>Международная транспортная компания. «Белая» доставка грузов из Китая по всей России: выкуп, логистика, таможня — в одном окне.</p>
-        <div class="f-soc"><a href="${SITE.tg}" target="_blank" rel="noopener" aria-label="Telegram">${icon('tg','fill')}</a><a href="${SITE.wa}" target="_blank" rel="noopener" aria-label="WhatsApp">${icon('wa')}</a><a href="mailto:${SITE.email}" aria-label="Почта">${icon('mail')}</a></div>
+        <p>Международная транспортная компания. «Белая» доставка грузов из Китая по всей России: выкуп, логистика, таможня, сертификация товаров — в одном окне.</p>
+        <div class="f-soc"><a href="${SITE.tg}" target="_blank" rel="noopener" aria-label="Telegram">${icon('tg','fill')}</a><a href="${SITE.max}" target="_blank" rel="noopener" aria-label="MAX">${icon('max')}</a><a href="mailto:${SITE.email}" aria-label="Почта">${icon('mail')}</a></div>
       </div>
       <div class="f-col"><p class="f-head">Услуги</p><ul class="f-links">${SERVICES.map(s => `<li><a href="${b}uslugi/${s.id}.html">${s.menu}</a></li>`).join('')}</ul></div>
       <div class="f-col"><p class="f-head">Компания</p><ul class="f-links">
-        <li><a href="${b}o-kompanii.html">О компании</a></li><li><a href="${b}resheniya.html">Отраслевые решения</a></li><li><a href="${b}kachestvo.html">Качество</a></li><li><a href="${b}novosti.html">Новости</a></li><li><a href="${b}faq.html">FAQ</a></li><li><a href="${b}guide.html">Гайд по импорту</a></li><li><a href="${b}kontakty.html">Контакты</a></li></ul></div>
+        <li><a href="${b}o-kompanii.html">О компании</a></li><li><a href="${b}kachestvo.html">Качество</a></li><li><a href="${b}novosti.html">Новости</a></li><li><a href="${b}kontakty.html">Контакты</a></li></ul></div>
       <div class="f-col"><p class="f-head">Контакты</p>
         <div class="row">${icon('phone')}<span><a href="${SITE.phoneHref}">${SITE.phone}</a><br><a href="${SITE.phone2Href}">${SITE.phone2}</a></span></div>
         <div class="row">${icon('mail')}<a href="mailto:${SITE.email}">${SITE.email}</a></div>
@@ -171,13 +167,12 @@
     <div class="f-bottom"><span>© ${year} ООО «РуЛогист». Все права защищены.</span><span>ИНН ${SITE.inn} · ОГРН ${SITE.ogrn}</span><a href="${b}politika.html">Политика конфиденциальности</a></div>
   </div></footer>`);
 
-  /* ---------- ФОРМЫ ---------- */
   const consent = `<label class="consent"><input type="checkbox" required><span>Нажимая кнопку, я даю согласие на обработку персональных данных в соответствии с <a href="${b}politika.html" target="_blank">политикой конфиденциальности</a></span></label>`;
   const hp = '<div class="hp" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>';
   const fld = (label, inner) => `<div class="field"><label>${label}</label>${inner}</div>`;
   function formHTML(kind) {
     if (kind === 'calc') return `<form class="form" data-form="calc"><h3>Расчёт стоимости доставки</h3><p class="f-sub">Перезвоним в течение 15 минут в рабочее время и пришлём КП.</p>${hp}
-      <div class="f-2">${fld('Откуда', `<select name="from"><option>Гуанчжоу</option><option>Иу</option><option>Фошань</option><option>Шэньчжэнь</option><option>Шанхай</option><option>Другой город Китая</option></select>`)}${fld('Куда', `<input name="to" placeholder="Город в России" required>`)}</div>
+      <div class="f-2">${fld('Откуда', `<select name="from"><option>Гуанчжоу</option><option>Иу</option><option>Фошань</option><option>Шэньчжэнь</option><option>Шанхай</option><option>Пекин</option><option>Другой город Китая</option></select>`)}${fld('Куда', `<input name="to" placeholder="Город в России" required>`)}</div>
       <div class="f-2">${fld('Вес, кг', `<input name="weight" type="number" min="1" placeholder="Например, 500" required>`)}${fld('Объём, м³ (если знаете)', `<input name="volume" type="number" step="0.1" min="0" placeholder="Например, 2.5">`)}</div>
       <div class="f-2">${fld('Ваше имя', `<input name="name" placeholder="Иван" required>`)}${fld('Телефон', `<input name="phone" type="tel" placeholder="+7 (___) ___-__-__" required>`)}</div>
       ${fld('E-mail', `<input name="email" type="email" placeholder="you@company.ru">`)}${consent}
@@ -185,9 +180,6 @@
     if (kind === 'callback') return `<form class="form" data-form="callback">${hp}
       ${fld('Ваше имя', `<input name="name" placeholder="Иван" required>`)}${fld('Телефон', `<input name="phone" type="tel" placeholder="+7 (___) ___-__-__" required>`)}${consent}
       <button class="btn wide" type="submit">${icon('phone')}Жду звонка</button></form>`;
-    if (kind === 'guide') return `<form class="form" data-form="guide"><h3>Получить гайд бесплатно</h3><p class="f-sub">PDF придёт на почту в течение 5 минут.</p>${hp}
-      ${fld('Ваше имя', `<input name="name" placeholder="Иван" required>`)}${fld('E-mail', `<input name="email" type="email" placeholder="you@company.ru" required>`)}${consent}
-      <button class="btn wide" type="submit">${icon('doc')}Получить гайд</button></form>`;
     return `<form class="form" data-form="contact"><h3>Оставить заявку</h3><p class="f-sub">Ответим в течение часа в рабочее время.</p>${hp}
       ${fld('Тема обращения', `<select name="topic">${SERVICES.map(s => `<option>${s.menu}</option>`).join('')}<option>Предложение о сотрудничестве</option><option>Другое</option></select>`)}
       <div class="f-2">${fld('Ваше имя', `<input name="name" placeholder="Иван" required>`)}${fld('Телефон', `<input name="phone" type="tel" placeholder="+7 (___) ___-__-__" required>`)}</div>
@@ -196,7 +188,6 @@
       <button class="btn wide" type="submit">${icon('arrow')}Отправить заявку</button></form>`;
   }
 
-  /* ---------- МОДАЛКИ / COOKIE / ПЛАВАЮЩИЕ КНОПКИ ---------- */
   document.body.insertAdjacentHTML('beforeend', `
   <div class="modal" id="m-calc"><div class="modal__box"><button class="modal__x" data-close>${icon('x')}</button>${formHTML('calc')}</div></div>
   <div class="modal" id="m-callback"><div class="modal__box"><button class="modal__x" data-close>${icon('x')}</button><p class="modal__title">Заказать обратный звонок</p><p class="modal__sub">Перезвоним в течение 15 минут в рабочее время.</p>${formHTML('callback')}</div></div>
@@ -205,13 +196,12 @@
   <div class="cookie" id="cookie"><span>Мы используем файлы cookie, чтобы сайт работал удобнее. Подробности — в <a href="${b}politika.html">политике конфиденциальности</a>.</span><button class="btn sm" id="cookieOk">Принять</button></div>
   <div class="floaters">
     <a class="fl-btn tg" href="${SITE.tg}" target="_blank" rel="noopener" aria-label="Telegram">${icon('tg','fill')}</a>
-    <a class="fl-btn wa" href="${SITE.wa}" target="_blank" rel="noopener" aria-label="WhatsApp">${icon('wa')}</a>
+    <a class="fl-btn max" href="${SITE.max}" target="_blank" rel="noopener" aria-label="MAX">${icon('max')}</a>
     <a class="fl-btn ph2" href="${SITE.phoneHref}" aria-label="Позвонить">${icon('phone')}</a>
     <button class="fl-btn top" id="toTop" aria-label="Наверх">${icon('arrow')}</button>
   </div>
   <div id="toasts"></div>`);
 
-  /* ---------- API ---------- */
   const toast = t => {
     const el = document.createElement('div'); el.className = 'toast'; el.textContent = t;
     document.getElementById('toasts').appendChild(el); setTimeout(() => el.remove(), 4500);
@@ -236,12 +226,11 @@
   };
   window.RU = { b, ROOT, icon, formHTML, toast, openModal, closeModals };
 
-  /* ---------- СОБЫТИЯ ---------- */
   document.addEventListener('click', e => {
     const br = e.target.closest('.brand, .hero-h1-logo img');
     if (br) {
       brandLang = brandLang === 'ru' ? 'en' : 'ru';
-      try { localStorage.setItem('rl-brand', brandLang); } catch (x) {}
+      try { localStorage.setItem('rl-brand-lang', brandLang); } catch (x) {}
       document.querySelectorAll('.brand').forEach(s => s.textContent = brandText());
       syncBrandImages();
       return;
@@ -264,7 +253,6 @@
   }, { passive: true });
   try { if (!localStorage.getItem('rl-cookie')) document.getElementById('cookie').classList.add('show'); } catch (x) {}
 
-  /* ---------- ОТПРАВКА ФОРМ ---------- */
   document.addEventListener('submit', async e => {
     const f = e.target.closest('form[data-form]'); if (!f) return;
     e.preventDefault();
@@ -292,7 +280,6 @@
     } else { btn.disabled = false; btn.innerHTML = label; toast('Не удалось отправить. Позвоните нам: ' + SITE.phone); }
   });
 
-  /* ---------- НАЗВАНИЕ ВО ВСЁМ ТЕЛЕ + СЛЕЖЕНИЕ ЗА НОВЫМ КОНТЕНТОМ ---------- */
   brandify(document.body);
   new MutationObserver(ms => {
     ms.forEach(mu => mu.addedNodes.forEach(nd => {
@@ -301,8 +288,7 @@
     }));
   }).observe(document.body, { childList: true, subtree: true });
 
-  /* ---------- ДИАГНОСТИКА ФАЙЛОВ ---------- */
-  const files = ['assets/img/logo.png', 'assets/img/logo-en.png', 'assets/img/logo-icon.png', 'assets/img/hero.jpg', 'assets/img/about.jpg', 'assets/img/warehouse.jpg'];
+  const files = ['assets/img/logo.png', 'assets/img/logo-en.png', 'assets/img/logo-icon.png', 'assets/img/hero.jpg', 'assets/img/warehouse.jpg'];
   SERVICES.forEach(s => { const p = 'assets/img/' + s.img; if (!files.includes(p)) files.push(p); });
   let panel = null;
   if (DEBUG) {

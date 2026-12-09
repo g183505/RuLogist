@@ -481,3 +481,22 @@ footer{background:var(--navy3);color:rgba(255,255,255,.72);padding:64px 0 0;font
 
 /* ================= ПАТЧ v9: фиксированная картинка в hero ================= */
 @media(max-width:900px){.hero-h1-logo{display:none}}
+
+/* ================= ПАТЧ v10 ================= */
+html{scroll-padding-top:96px}
+*{scrollbar-width:thin;scrollbar-color:var(--orange) var(--navy3)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--navy3)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--orange2),var(--orange));border-radius:8px;border:2px solid var(--navy3)}
+::-webkit-scrollbar-thumb:hover{background:var(--orange)}
+.fl-btn.max{background:#0077FF}
+.about-grid{align-items:start}
+.geo-card{background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:22px;padding:30px;color:#fff;box-shadow:var(--sh)}
+.geo-head{display:flex;align-items:center;gap:12px;font:800 18px var(--fh);margin-bottom:18px}
+.geo-head .ic{color:var(--orange2)}
+.geo-grid{display:flex;flex-wrap:wrap;gap:10px}
+.geo-chip{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font:600 13px var(--fb)}
+.geo-chip .ic{width:15px;height:15px;color:var(--orange2)}
+.geo-chip small{display:block;font-size:11px;color:rgba(255,255,255,.6);font-weight:500}
+.geo-chip.head{background:var(--grad);border-color:transparent}
+.geo-chip.head .ic,.geo-chip.head small{color:#fff}

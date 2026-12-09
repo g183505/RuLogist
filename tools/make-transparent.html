@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RuLogist — удаление белого фона и обрезка полей</title>
+<style>
+  :root{--navy:#16294F;--orange:#F15A22;--orange2:#F7941D}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font:15px/1.6 system-ui,sans-serif;background:#0E1B36;color:#fff;padding:32px 20px}
+  .wrap{max-width:900px;margin:0 auto}
+  h1{font-size:24px;margin-bottom:8px}
+  p.sub{color:#9fb0d0;margin-bottom:20px}
+  #drop{border:2px dashed #3a5078;border-radius:16px;padding:44px;text-align:center;cursor:pointer;color:#9fb0d0;transition:.2s;margin-bottom:20px}
+  #drop.over,#drop:hover{border-color:var(--orange);color:#fff;background:rgba(241,90,34,.08)}
+  .controls{display:flex;flex-wrap:wrap;gap:16px;align-items:center;background:#16294F;border-radius:14px;padding:18px;margin-bottom:20px}
+  .controls label{display:flex;align-items:center;gap:8px;font-size:14px}
+  input[type=range]{accent-color:var(--orange)}
+  input[type=checkbox]{width:17px;height:17px;accent-color:var(--orange)}
+  input[type=text]{background:#0E1B36;border:1px solid #3a5078;color:#fff;border-radius:8px;padding:8px 12px;font-size:14px}
+  button{background:linear-gradient(92deg,var(--orange2),var(--orange));color:#fff;border:0;border-radius:10px;padding:12px 22px;font-weight:700;cursor:pointer;font-size:14px}
+  button.sec{background:#24407C}
+  .previews{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .pv{border-radius:14px;padding:20px;display:flex;align-items:center;justify-content:center;min-height:220px}
+  .pv.dark{background:#16294F}
+  .pv.light{background:#fff}
+  .pv canvas{max-width:100%;height:auto}
+  .hint{color:#9fb0d0;font-size:13px;margin-top:16px}
+  @media(max-width:640px){.previews{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Удаление белого фона + обрезка полей</h1>
+  <p class="sub">Перетащите картинку сюда или нажмите для выбора. Всё происходит locally в вашем браузере.</p>
+  <div id="drop">Перетащите PNG / JPG сюда или нажмите, чтобы выбрать файл<input type="file" id="file" accept="image/*" hidden></div>
+  <div class="controls">
+    <label>Порог белого: <input type="range" id="thr" min="200" max="255" value="242"><span id="thrv">242</span></label>
+    <label><input type="checkbox" id="alpha" checked> Сделать белый фон прозрачным</label>
+    <label><input type="checkbox" id="trim" checked> Обрезать пустые поля</label>
+    <label>Имя файла: <input type="text" id="fname" value="logo-icon.png"></label>
+    <button id="dl">Скачать PNG</button>
+  </div>
+  <div class="controls">
+    <button class="sec" id="presetIcon">Рецепт: иконка / фавикон</button>
+  </div>
+  <div class="previews">
+    <div class="pv dark"><canvas id="cv"></canvas></div>
+    <div class="pv light"><canvas id="cv2"></canvas></div>
+  </div>
+  <p class="hint">Слева — как будет выглядеть на тёмном фоне сайта, справа — на светлом. Для монограммы обязательно включите «Обрезать пустые поля». Если края выглядят «съеденными» — уменьшите порог белого (например, до 235).</p>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+let img = null, outCanvas = null;
+const drop = $('drop'), file = $('file');
+drop.addEventListener('click', () => file.click());
+drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
+drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files[0]) load(e.dataTransfer.files[0]); });
+file.addEventListener('change', () => { if (file.files[0]) load(file.files[0]); });
+function load(f) {
+  const r = new FileReader();
+  r.onload = () => { const i = new Image(); i.onload = () => { img = i; render(); }; i.src = r.result; };
+  r.readAsDataURL(f);
+}
+function render() {
+  if (!img) return;
+  const t = +$('thr').value, useA = $('alpha').checked, useT = $('trim').checked, soft = 14;
+  $('thrv').textContent = t;
+  const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+  const x = c.getContext('2d'); x.drawImage(img, 0, 0);
+  const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+  for (let i = 0; i < p.length; i += 4) {
+    const w = Math.min(p[i], p[i + 1], p[i + 2]);
+    if (useA) {
+      if (w >= t) p[i + 3] = 0;
+      else if (w >= t - soft) p[i + 3] = Math.round(p[i + 3] * (t - w) / soft);
+    }
+  }
+  x.putImageData(d, 0, 0);
+  let sx = 0, sy = 0, sw = c.width, sh = c.height;
+  if (useT) {
+    let minX = c.width, minY = c.height, maxX = -1, maxY = -1;
+    for (let yy = 0; yy < c.height; yy++) for (let xx = 0; xx < c.width; xx++) {
+      const idx = (yy * c.width + xx) * 4;
+      const a = p[idx + 3], w = Math.min(p[idx], p[idx + 1], p[idx + 2]);
+      const visible = useA ? a > 10 : (a > 10 && w < t);
+      if (visible) { if (xx < minX) minX = xx; if (xx > maxX) maxX = xx; if (yy < minY) minY = yy; if (yy > maxY) maxY = yy; }
+    }
+    if (maxX >= 0) { const pad = 8; sx = Math.max(0, minX - pad); sy = Math.max(0, minY - pad); sw = Math.min(c.width - sx, maxX - minX + 1 + pad * 2); sh = Math.min(c.height - sy, maxY - minY + 1 + pad * 2); }
+  }
+  outCanvas = document.createElement('canvas'); outCanvas.width = sw; outCanvas.height = sh;
+  outCanvas.getContext('2d').drawImage(c, sx, sy, sw, sh, 0, 0, sw, sh);
+  ['cv', 'cv2'].forEach(id => { const v = $(id); v.width = sw; v.height = sh; v.getContext('2d').drawImage(outCanvas, 0, 0); });
+}
+['thr', 'alpha', 'trim'].forEach(id => $(id).addEventListener('input', render));
+$('presetIcon').addEventListener('click', () => { $('alpha').checked = true; $('trim').checked = true; $('fname').value = 'logo-icon.png'; render(); });
+$('dl').addEventListener('click', () => {
+  if (!outCanvas) { alert('Сначала загрузите картинку'); return; }
+  let n = $('fname').value.trim() || 'logo.png'; if (!/\.png$/i.test(n)) n += '.png';
+  outCanvas.toBlob(b => {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = n; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }, 'image/png');
+});
+</script>
+</body>
+</html>

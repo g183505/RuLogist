@@ -34,7 +34,8 @@
     <p>Мы закрываем весь цикл внешнеэкономической сделки: поиск и проверка поставщика, выкуп товара, оплата в юанях и долларах, международная логистика, таможенное оформление и доставка до двери — по одному договору.</p>
     <p>Помогаем с сертификацией любых видов товаров.</p></div>
     <div class="geo-card rv"><div class="geo-head">${icon('globe')}География присутствия</div>
-    <div class="geo-grid">${GEO.map(g => `<span class="geo-chip ${g[2]}">${icon('pin')}<span>${g[0]}${g[1] ? `<small>${g[1]}</small>` : ''}</span></span>`).join('')}</div></div></div>`, 'about');
+    <div class="geo-grid">${GEO.map(g => `<span class="geo-chip ${g[2]}">${icon('pin')}<span>${g[0]}${g[1] ? `<small>${g[1]}</small>` : ''}</span></span>`).join('')}</div>
+    <p class="geo-note">Доставим груз в любой населенный пункт России</p></div></div>`, 'about');
   const bMission = () => sec('alt', head('Миссия и сервисы', 'Четыре опоры <em>нашего сервиса</em>', 'Наша миссия — сделать импорт из Китая простым, легальным и предсказуемым для российского бизнеса.') +
     `<div class="grid g4">
     <div class="card mission-card rv">${icon('search')}<h3>Выкуп и оплата</h3><p>Специалисты отдела закупок найдут и проверят поставщика, проведут оплату с полным комплектом документов.</p><a class="svc-link" href="${b}uslugi/bayery.html">Подробнее ${icon('arrow')}</a></div>

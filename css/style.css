@@ -500,3 +500,6 @@ html{scroll-padding-top:96px}
 .geo-chip small{display:block;font-size:11px;color:rgba(255,255,255,.6);font-weight:500}
 .geo-chip.head{background:var(--grad);border-color:transparent}
 .geo-chip.head .ic,.geo-chip.head small{color:#fff}
+
+/* ================= ПАТЧ v11 ================= */
+.geo-note{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.15);font:600 14px var(--fb);color:rgba(255,255,255,.85)}

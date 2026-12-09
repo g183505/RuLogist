@@ -164,6 +164,7 @@
         <div class="row">${icon('pin')}<span>${SITE.addr}</span></div>
         <div class="row">${icon('clock')}<span>${SITE.hours}</span></div></div>
     </div>
+    <p class="f-disclaimer">Вся представленная на сайте информация носит информационный характер и не является публичной офертой.</p>
     <div class="f-bottom"><span>© ${year} ООО «РуЛогист». Все права защищены.</span><span>ИНН ${SITE.inn} · ОГРН ${SITE.ogrn}</span><a href="${b}politika.html">Политика конфиденциальности</a></div>
   </div></footer>`);
 

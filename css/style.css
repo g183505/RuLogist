@@ -501,5 +501,32 @@ html{scroll-padding-top:96px}
 .geo-chip.head{background:var(--grad);border-color:transparent}
 .geo-chip.head .ic,.geo-chip.head small{color:#fff}
 
-/* ================= ПАТЧ v11 ================= */
+/* ================= ПАТЧ v10.1 ================= */
 .geo-note{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.15);font:600 14px var(--fb);color:rgba(255,255,255,.85)}
+
+/* ================= ПАТЧ v11: оферта в футере + политика ================= */
+.f-disclaimer{margin:0 0 18px;font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.42);max-width:820px}
+.policy{max-width:900px}
+.p-meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.p-meta span{padding:7px 14px;border-radius:99px;background:rgba(241,90,34,.1);color:var(--orange);font:700 12px var(--fb)}
+.p-operator{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:20px;padding:28px;margin-bottom:30px;box-shadow:var(--sh)}
+.p-operator h3{color:#fff;margin:0 0 16px;display:block}
+.p-op-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.p-op-grid b{display:block;font:700 11px var(--fb);letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:3px}
+.p-op-grid span{font:600 14px var(--fb)}
+.p-toc{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:34px}
+.p-toc a{display:flex;gap:10px;align-items:center;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;font:600 13.5px var(--fb);color:var(--navy);transition:.2s}
+.p-toc a:hover{border-color:var(--orange);color:var(--orange);transform:translateY(-2px)}
+.p-toc i{font:800 12px var(--fh);color:var(--orange);font-style:normal}
+.policy section{margin-bottom:34px;scroll-margin-top:110px}
+.policy h3{display:flex;gap:12px;align-items:baseline;font-size:20px;margin:0 0 12px}
+.policy h3 i{font:900 15px var(--fh);color:var(--orange);font-style:normal}
+.policy ul{list-style:disc;padding-left:22px;margin:0 0 12px;color:var(--muted);font-size:15px}
+.policy ul li{margin-bottom:6px}
+.p-table{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:14px}
+.p-table th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font:700 12px var(--fb);letter-spacing:.5px;text-transform:uppercase}
+.p-table td{border:1px solid var(--line);padding:10px 14px;vertical-align:top;color:var(--muted)}
+.p-table td:first-child{font-weight:600;color:var(--navy);width:34%}
+.p-contact{background:var(--bg);border-left:4px solid var(--orange);border-radius:0 14px 14px 0;padding:20px 24px;margin-top:10px}
+.p-contact b{color:var(--navy)}
+@media(max-width:700px){.p-op-grid,.p-toc{grid-template-columns:1fr}}
